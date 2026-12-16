@@ -1,0 +1,173 @@
+:root {
+  color-scheme: light dark;
+  --surface: var(--figma-color-bg, #ffffff);
+  --surface-hover: var(--figma-color-bg-hover, rgba(0, 0, 0, 0.06));
+  --border: var(--figma-color-border, rgba(0, 0, 0, 0.1));
+  --focus-ring: var(--figma-color-border-selected, #0d99ff);
+  --text: var(--figma-color-text, rgba(0, 0, 0, 0.9));
+  --text-muted: var(--figma-color-text-secondary, rgba(0, 0, 0, 0.5));
+  --icon: var(--figma-color-icon-secondary, rgba(0, 0, 0, 0.5));
+  --status-ok: var(--figma-color-bg-success, #14ae5c);
+  --status-err: var(--figma-color-bg-danger, #f24822);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: var(--figma-color-bg, #2c2c2c);
+    --surface-hover: var(--figma-color-bg-hover, rgba(255, 255, 255, 0.08));
+    --border: var(--figma-color-border, rgba(255, 255, 255, 0.1));
+    --text: var(--figma-color-text, rgba(255, 255, 255, 0.9));
+    --text-muted: var(--figma-color-text-secondary, rgba(255, 255, 255, 0.6));
+    --icon: var(--figma-color-icon-secondary, rgba(255, 255, 255, 0.6));
+    --status-ok: var(--figma-color-bg-success, #198f51);
+    --status-err: var(--figma-color-bg-danger, #f24822);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.shell.is-collapsed .header {
+  border-bottom-color: transparent;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--status-err);
+}
+
+.status.is-connected .status-dot {
+  background: var(--status-ok);
+}
+
+.status-label {
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--icon);
+  cursor: pointer;
+  transition:
+    background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toggle:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.toggle:focus-visible {
+  outline: 1.5px solid var(--focus-ring);
+  outline-offset: -1.5px;
+}
+
+.toggle svg {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shell.is-collapsed .toggle svg {
+  transform: rotate(180deg);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 20px;
+}
+
+.detail-label {
+  width: 64px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.detail-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.detail-count {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .toggle svg {
+    transition: none;
+  }
+}
