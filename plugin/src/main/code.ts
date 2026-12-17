@@ -3021,6 +3021,7 @@ figma.ui.onmessage = async (message) => {
 
   if (message.type === "request-ui-state") {
     postUiCollapseState();
+    sendStatus();
     return;
   }
 
